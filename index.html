@@ -589,9 +589,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 :root[data-theme="mint"],:root[data-theme="coral"],:root[data-theme="dark"]{--g1:var(--fg);--g3:var(--accent)}
 :root[data-theme="sage"]{--g1:#16352a;--g3:#5fa883}
 .hero .gname{background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 75%,var(--g1) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
-.cglow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;
-  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent) 0%,transparent 65%);transition:opacity .4s;will-change:transform}
-.cglow.on{opacity:1}
 main,section .wrap{position:relative;z-index:1}
 .card,.cert,.c-row,.fgrid button{--gx:50%;--gy:50%}
 .card::after,.cert::after{content:"";position:absolute;inset:-14px;border-radius:calc(var(--card-r) + 10px);pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
@@ -697,7 +694,6 @@ main,section .wrap{position:relative;z-index:1}
     </div>
   </div>
 </section>
-<div class="cglow" aria-hidden="true"></div>
 
 <!-- ================= ABOUT ================= -->
 <section id="about">
@@ -752,7 +748,6 @@ main,section .wrap{position:relative;z-index:1}
 <section id="projects">
   <div class="wrap">
     <div class="sec-head"><div><h2 data-i18n="h_proj">Selected work</h2></div></div>
-    <div class="feat" id="featWrap"><span class="mono feat-k" data-i18n="feat">Featured</span><div class="grid" id="feat"></div></div>
     <div class="tabs" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="grid" id="grid"></div>
     <div id="otherWrap">
@@ -856,14 +851,19 @@ main,section .wrap{position:relative;z-index:1}
    The first image of each project is its cover.
    ===================================================================== */
 const PROJECTS=[
- {id:'palmgis',group:'main',title:'PalmGIS',cat:['webgis','rs'],label:'WebGIS · Deep learning',
-  short:'A WebGIS that counts oil palms on GeoTIFF imagery with a YOLO model and grades every crown with the VARI index.',
-  desc:'End-to-end WebGIS for oil palm plantations: load a GeoTIFF, detect every palm with a YOLOv8 model on 640 px tiles, score crown greenness with the VARI index, and export a map layout, a multi-page PDF report and CSV/Excel/GeoJSON data. Includes layers, filters, measuring and block tools, analysis history, and Indonesian/English interfaces.',
-  points:['Test block: 507 palms on 6.73 ha (75.4 palms/ha), mean VARI 0.665.','Health classes: 437 healthy (86.2%), 39 moderate (7.7%), 31 stressed (6.1%).','Automatic report with method notes, charts, an interpretation and a sample of the detection table.'],
-  meta:[['507','palms detected'],['6.73 ha','test area'],['0.665','mean VARI']],when:'2026 · ongoing',tools:['JavaScript','Leaflet','YOLOv8','ONNX','Python'],
-  imgs:['palmgis/12.png','palmgis/01.png','palmgis/05.png','palmgis/07.png','palmgis/02.png','palmgis/04.png','palmgis/03.png','palmgis/06.png','palmgis/13.png','palmgis/10.png','palmgis/08.png','palmgis/11.png'],
-  github:'https://github.com/FickingAlindra/palmgis',
-  demo:''   /* isi dengan link online PalmGIS, misalnya 'https://palmgis.vercel.app' */},
+ {id:'no2',group:'main',title:'Tropospheric NO₂ over Jabodetabek from Sentinel-5P',cat:['rs','carto','research'],label:'Earth Engine · Python · Air quality',
+  cover:'img/no2/cover.jpg',
+  short:'Where nitrogen dioxide from traffic and industry gathers over Jabodetabek, and how it shifts with the season, the day of the week and the 2020 PSBB.',
+  desc:'Nitrogen dioxide comes mostly from vehicle exhaust, power plants and industry, and Sentinel-5P TROPOMI measures it as a column over the whole region once a day at about 13:30 local time. Every offline NO₂ image from July 2018 to October 2026 was filtered to a quality value of at least 75% and averaged month by month on a 0.01° grid, keeping the number of clear days behind every cell. The main map uses 2022–2025 only, because the processor changes of November 2020 and July 2021 shifted the values; cells with fewer than 70% clear months are hatched instead of filled. City and regency means use the 2020 Kemendagri boundaries. The PSBB effect compares 10 April–20 May 2020 with the same weeks of 2019 on cells with at least five clear days in both years, and units with too few such cells are flagged as not reliable.',
+  points:['Highest 2022–2025 mean in Central Jakarta (134 µmol/m²) and lowest in Bogor Regency (42); the Jabodetabek mean is 59.8.',
+          'During the first PSBB, Jakarta fell from 123.7 to 73.3 µmol/m², 41% below the same weeks of 2019; Jabodetabek fell 26%. Greenpeace Indonesia and CREA reported about −30% for Jakarta in April 2020.',
+          'Values peak in the dry season (August, 72.1) and are lowest in the rainy season (January, 42.9).',
+          'Over Jakarta, Sundays run 26% below the Monday–Friday mean.',
+          'Limits: TROPOMI measures the whole tropospheric column, not ground-level air; South Jakarta and South Tangerang had too few clear days for a reliable PSBB figure.'],
+  meta:[['−41%','Jakarta during the first PSBB'],['134','µmol/m², Central Jakarta'],['−26%','Sundays vs weekdays, Jakarta']],when:'Nov 2026',
+  tools:['Google Earth Engine','Python','Sentinel-5P TROPOMI','SRTM','Matplotlib'],
+  imgs:['no2/01.png','no2/02.png','no2/03.png','no2/04.png'],
+  code:'files/no2_jabodetabek.py'},
  {id:'rice',group:'main',title:'Rice Planting Calendar from Sentinel-1 Radar, Indramayu',cat:['rs','carto','research'],label:'Earth Engine · Python · SAR time series',
   cover:'img/rice/cover.jpg',
   short:'When every rice field in Indramayu was flooded and transplanted in the 2024/25 crop year, read from Sentinel-1 radar through the rainy-season clouds.',
@@ -878,19 +878,28 @@ const PROJECTS=[
   imgs:['rice/01.png','rice/02.png','rice/03.png','rice/04.png','rice/06.png','rice/07.png'],
   views:[['Planting wave video','files/rice_planting_wave.mp4'],['Radar vs optical video','files/rice_regency_timelapse.mp4']],
   code:'files/rice_calendar.py'},
- {id:'no2',group:'main',title:'Tropospheric NO₂ over Jabodetabek from Sentinel-5P',cat:['rs','carto','research'],label:'Earth Engine · Python · Air quality',
-  cover:'img/no2/cover.jpg',
-  short:'Where nitrogen dioxide from traffic and industry gathers over Jabodetabek, and how it shifts with the season, the day of the week and the 2020 PSBB.',
-  desc:'Nitrogen dioxide comes mostly from vehicle exhaust, power plants and industry, and Sentinel-5P TROPOMI measures it as a column over the whole region once a day at about 13:30 local time. Every offline NO₂ image from July 2018 to October 2026 was filtered to a quality value of at least 75% and averaged month by month on a 0.01° grid, keeping the number of clear days behind every cell. The main map uses 2022–2025 only, because the processor changes of November 2020 and July 2021 shifted the values; cells with fewer than 70% clear months are hatched instead of filled. City and regency means use the 2020 Kemendagri boundaries. The PSBB effect compares 10 April–20 May 2020 with the same weeks of 2019 on cells with at least five clear days in both years, and units with too few such cells are flagged as not reliable.',
-  points:['Highest 2022–2025 mean in Central Jakarta (134 µmol/m²) and lowest in Bogor Regency (42); the Jabodetabek mean is 59.8.',
-          'During the first PSBB, Jakarta fell from 123.7 to 73.3 µmol/m², 41% below the same weeks of 2019; Jabodetabek fell 26%. Greenpeace Indonesia and CREA reported about −30% for Jakarta in April 2020.',
-          'Values peak in the dry season (August, 72.1) and are lowest in the rainy season (January, 42.9).',
-          'Over Jakarta, Sundays run 26% below the Monday–Friday mean.',
-          'Limits: TROPOMI measures the whole tropospheric column, not ground-level air; South Jakarta and South Tangerang had too few clear days for a reliable PSBB figure.'],
-  meta:[['−41%','Jakarta during the first PSBB'],['134','µmol/m², Central Jakarta'],['−26%','Sundays vs weekdays, Jakarta']],when:'Nov 2026',
-  tools:['Google Earth Engine','Python','Sentinel-5P TROPOMI','SRTM','Matplotlib'],
-  imgs:['no2/01.png','no2/02.png','no2/03.png','no2/04.png'],
-  code:'files/no2_jabodetabek.py'},
+ {id:'firewatch',group:'main',title:'FireWatch Merauke: 2026 Forest and Land Fires, South Papua',cat:['rs','carto','research'],label:'Earth Engine · Python · Story map',
+  cover:'img/firewatch/cover.jpg?v=2',
+  short:'Where the 2026 fire season burned in Merauke, from daily satellite hotspots and Sentinel-2 burn scars, checked against NASA records.',
+  desc:'The 2026 fire season in Merauke regency, South Papua, mapped from two independent satellite sources. Daily NASA FIRMS hotspots (MODIS 1 km and VIIRS 375 m) show when and where fires burned. Sentinel-2 burn scars show what was left behind: the normalized burn ratio before the season is compared with a composite that keeps the darker quarter of clear views from mid-July to early November. A pixel is mapped as burned only when it lost vegetation signal, ended dark like char and is not water, which keeps dry savanna grass and freshly cleared bare ground out of the total. Scars on or next to a fire detection are reported as confirmed. The results are checked against VIIRS detections and NASA MODIS MCD64A1 burned area, and published as a poster and an interactive story page with a before-and-after slider.',
+  points:['290,794 ha burned and confirmed by hotspots, about 6.5% of the regency; fire activity peaked on 6 October.',
+          'Tree cover (105k ha), herbaceous wetland (102k ha) and grassland (76k ha) burned most, typical of the Trans-Fly savanna.',
+          '98.6% of mapped scars sit on or next to a fire detection; the map catches about half of the July–August burns in MCD64A1, so it is a conservative estimate.',
+          'The densest hotspot cluster falls on large rectangular blocks of cleared land, kept apart from the burned-area total.',
+          'Satellite screening, not an official figure; BNPB and KLHK totals use field reports and different methods.'],
+  meta:[['290,794 ha','burned, confirmed'],['547k','VIIRS fire detections'],['98.6%','scars on a hotspot']],when:'Nov 2026',
+  tools:['Google Earth Engine','Python','NASA FIRMS','Sentinel-2','dNBR','MCD64A1'],
+  imgs:['firewatch/01.png','firewatch/03.png','firewatch/02.png'],
+  views:[['Interactive story','stories/firewatch-merauke.html?v=2']],
+  code:'files/firewatch_merauke.py?v=2'},
+ {id:'palmgis',group:'main',title:'PalmGIS',cat:['webgis','rs'],label:'WebGIS · Deep learning',
+  short:'A WebGIS that counts oil palms on GeoTIFF imagery with a YOLO model and grades every crown with the VARI index.',
+  desc:'End-to-end WebGIS for oil palm plantations: load a GeoTIFF, detect every palm with a YOLOv8 model on 640 px tiles, score crown greenness with the VARI index, and export a map layout, a multi-page PDF report and CSV/Excel/GeoJSON data. Includes layers, filters, measuring and block tools, analysis history, and Indonesian/English interfaces.',
+  points:['Test block: 507 palms on 6.73 ha (75.4 palms/ha), mean VARI 0.665.','Health classes: 437 healthy (86.2%), 39 moderate (7.7%), 31 stressed (6.1%).','Automatic report with method notes, charts, an interpretation and a sample of the detection table.'],
+  meta:[['507','palms detected'],['6.73 ha','test area'],['0.665','mean VARI']],when:'2026 · ongoing',tools:['JavaScript','Leaflet','YOLOv8','ONNX','Python'],
+  imgs:['palmgis/12.png','palmgis/01.png','palmgis/05.png','palmgis/07.png','palmgis/02.png','palmgis/04.png','palmgis/03.png','palmgis/06.png','palmgis/13.png','palmgis/10.png','palmgis/08.png','palmgis/11.png'],
+  github:'https://github.com/FickingAlindra/palmgis',
+  demo:''   /* isi dengan link online PalmGIS, misalnya 'https://palmgis.vercel.app' */},
  {id:'palmage',group:'main',title:'Palm Age: Oil Palm Planting Year from 17 Years of Landsat, Ketapang',cat:['rs','carto','research'],label:'Earth Engine · Python · Time series',
   cover:'img/palmage/cover.jpg',
   short:'The year every oil palm block was planted, read from the Landsat archive 2010-2026 and checked against a published map, GEDI lidar and Hansen forest loss.',
@@ -906,20 +915,6 @@ const PROJECTS=[
   imgs:['palmage/01.png','palmage/02.png','palmage/03.png'],
   views:[['Timelapse video','files/palm_age_timelapse.mp4']],
   code:'files/palm_age.py'},
- {id:'firewatch',group:'main',title:'FireWatch Merauke: 2026 Forest and Land Fires, South Papua',cat:['rs','carto','research'],label:'Earth Engine · Python · Story map',
-  cover:'img/firewatch/cover.jpg?v=2',
-  short:'Where the 2026 fire season burned in Merauke, from daily satellite hotspots and Sentinel-2 burn scars, checked against NASA records.',
-  desc:'The 2026 fire season in Merauke regency, South Papua, mapped from two independent satellite sources. Daily NASA FIRMS hotspots (MODIS 1 km and VIIRS 375 m) show when and where fires burned. Sentinel-2 burn scars show what was left behind: the normalized burn ratio before the season is compared with a composite that keeps the darker quarter of clear views from mid-July to early November. A pixel is mapped as burned only when it lost vegetation signal, ended dark like char and is not water, which keeps dry savanna grass and freshly cleared bare ground out of the total. Scars on or next to a fire detection are reported as confirmed. The results are checked against VIIRS detections and NASA MODIS MCD64A1 burned area, and published as a poster and an interactive story page with a before-and-after slider.',
-  points:['290,794 ha burned and confirmed by hotspots, about 6.5% of the regency; fire activity peaked on 6 October.',
-          'Tree cover (105k ha), herbaceous wetland (102k ha) and grassland (76k ha) burned most, typical of the Trans-Fly savanna.',
-          '98.6% of mapped scars sit on or next to a fire detection; the map catches about half of the July–August burns in MCD64A1, so it is a conservative estimate.',
-          'The densest hotspot cluster falls on large rectangular blocks of cleared land, kept apart from the burned-area total.',
-          'Satellite screening, not an official figure; BNPB and KLHK totals use field reports and different methods.'],
-  meta:[['290,794 ha','burned, confirmed'],['547k','VIIRS fire detections'],['98.6%','scars on a hotspot']],when:'Nov 2026',
-  tools:['Google Earth Engine','Python','NASA FIRMS','Sentinel-2','dNBR','MCD64A1'],
-  imgs:['firewatch/01.png','firewatch/03.png','firewatch/02.png'],
-  views:[['Interactive story','stories/firewatch-merauke.html?v=2']],
-  code:'files/firewatch_merauke.py?v=2'},
  {id:'height',group:'main',title:'Height on Terrain: Oil Palm, Rainforest and Jakarta',cat:['rs','carto','research'],label:'Earth Engine · Python · 3D',
   short:'One method, three landscapes: how tall are palms, forest canopy and buildings above the ground, and how far can global data be trusted.',
   desc:'Object height above the ground was mapped the same way in three contrasting 6 × 4 km windows: an oil palm estate in Kutai Timur, lowland-to-montane rainforest at Gunung Palung (Ketapang) and central Jakarta (Sudirman, Kuningan, Menteng, Tebet). Terrain comes from FABDEM, a Copernicus DEM with trees and buildings removed; canopy height from the Meta/WRI 1 m map and building height from Google Open Buildings 2.5D. Each map was checked against an independent reference: GEDI lidar footprints for vegetation and the JRC GHSL built-height layer for the city. A single comparison sheet scores every landscape on data reliability (error relative to object height) and on display (object height relative to terrain relief). Each landscape also has an interactive 3D model with contours and adjustable height exaggeration.',
@@ -1125,9 +1120,7 @@ const card=(p,hl)=>`
 function renderGrid(){
   const ok=p=>filter==='all'||p.cat.includes(filter);
   const main=PROJECTS.filter(p=>p.group==='main'&&ok(p)),other=PROJECTS.filter(p=>p.group==='other'&&ok(p));
-  const fid=FEATURED.map(f=>f[0]);
-  $('#feat').innerHTML=FEATURED.map(f=>card(byId(f[0]),[f[1],f[2]])).join('');
-  const mainShown=filter==='all'?main.filter(p=>!fid.includes(p.id)):main;
+  const mainShown=main;
   $('#grid').innerHTML=mainShown.map(p=>card(p)).join('');$('#grid').hidden=!main.length;
   $('#grid2').innerHTML=other.map(p=>card(p)).join('');$('#otherWrap').hidden=!other.length;}
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;renderFilters();renderGrid();});
@@ -1444,11 +1437,8 @@ renderFilters();renderGrid();renderExp();onScroll();
 <script>
 (function(){
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const g=document.querySelector('.cglow');let x=0,y=0,tx=0,ty=0,run=false;
-  const step=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;g.style.transform=`translate(${x}px,${y}px)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.5)requestAnimationFrame(step);else run=false;};
-  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;g.classList.add('on');if(!run){run=true;requestAnimationFrame(step);}
+  addEventListener('pointermove',e=>{
     const c=e.target.closest&&e.target.closest('.card,.cert');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--gx',(e.clientX-r.left+14)+'px');c.style.setProperty('--gy',(e.clientY-r.top+14)+'px');}},{passive:true});
-  document.addEventListener('pointerleave',()=>g.classList.remove('on'));
 })();
 </script>
 
